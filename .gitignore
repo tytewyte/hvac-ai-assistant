@@ -1,0 +1,67 @@
+# ==========================================
+# WENDELL'S GITIGNORE - WHAT NOT TO SHARE
+# ==========================================
+
+# Environment Variables (NEVER SHARE THESE!)
+.env
+.env.local
+.env.production
+.env.staging
+
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Database
+*.db
+*.sqlite
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+
+# Uploads (user files)
+uploads/
+
+# ==========================================
+# WENDELL'S RULE: If it has passwords, keys, or user data,
+# it probably belongs in .gitignore!
+# ==========================================
