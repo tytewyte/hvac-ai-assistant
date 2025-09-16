@@ -75,28 +75,17 @@ try {
 console.log(`  ${npmVersion ? '✅' : '❌'} npm Version: ${npmVersion}`);
 
 // Check if API is reachable
-console.log('\n🌐 Checking API connectivity...');
-if (process.env.REACT_APP_API_URL) {
-  try {
-    const { execSync } = require('child_process');
-    const isReachable = require('is-reachable');
-    (async () => {
-      const apiUrl = new URL(process.env.REACT_APP_API_URL);
-      const isApiReachable = await isReachable(apiUrl.origin);
-      console.log(
-        `  ${isApiReachable ? '✅' : '❌'} API Server: ${isApiReachable ? 'Reachable' : 'Unreachable'}`,
-        `(${apiUrl.origin})`
-      );
-      
-      if (!isApiReachable) {
-        console.log('\n  ℹ️  If the API server is not running, start it with:');
-        console.log('     cd ../server && npm start\n');
-      }
-    })();
-  } catch (error) {
-    console.log('  ⚠️  Could not check API connectivity:', error.message);
+  console.log('\n🌐 Checking API connectivity...');
+  if (process.env.REACT_APP_API_URL) {
+    try {
+      const apiUrl = process.env.REACT_APP_API_URL;
+      console.log(`  ⚠️  API Server: ${apiUrl} (manual check recommended)`);
+      console.log('\n  ℹ️  If the API server is not running, start it with:');
+      console.log('     cd ../server && npm start\n');
+    } catch (error) {
+      console.log('  ⚠️  Could not check API connectivity:', error.message);
+    }
   }
-}
 
 // Final status
 console.log('\n---\n');

@@ -31,8 +31,10 @@ import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
   Home as HomeIcon,
-  LocalOffer as PricingIcon
+  LocalOffer as PricingIcon,
+  Build as BuildIcon
 } from '@mui/icons-material';
+import ThemeToggle from './ThemeToggle';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -167,6 +169,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           <Box sx={{ flexGrow: 1 }} />
           
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <ThemeToggle />
             <Tooltip title="Notifications">
               <IconButton
                 size="large"
@@ -298,7 +301,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               key={item.text} 
               onClick={() => {
                 handleMenuClose();
-                item.onClick();
+                item.onClick?.();
               }}
               sx={{
                 py: 1.5,

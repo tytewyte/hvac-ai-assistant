@@ -24,36 +24,39 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   useEffect(() => {
     // Check active sessions and sets the user
-    const session = supabase.auth.session();
-    setCurrentUser(session?.user ?? null);
-    setLoading(false);
+    const getSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setCurrentUser(session?.user ?? null);
+      setLoading(false);
+    };
+    getSession();
 
     // Listen for changes on auth state (logged in, signed out, etc.)
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       setCurrentUser(session?.user ?? null);
       setLoading(false);
     });
 
     return () => {
-      authListener?.unsubscribe();
+      subscription?.unsubscribe();
     };
   }, []);
 
   // Sign up function
   const signUp = async (email: string, password: string) => {
-    const { user, error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
     });
     
-    if (user) {
+    if (data?.user) {
       // Create user profile in the database
       await supabase
         .from('profiles')
         .insert([
           { 
-            id: user.id, 
-            email: user.email,
+            id: data.user.id, 
+            email: data.user.email,
             subscription_tier: 'free',
             usage_count: 0,
             created_at: new Date().toISOString()
@@ -80,7 +83,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Password reset function
   const resetPassword = async (email: string) => {
-    const { error } = await supabase.auth.api.resetPasswordForEmail(email, {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,
     });
     return { error };
@@ -88,7 +91,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Update password function
   const updatePassword = async (password: string) => {
-    const { error } = await supabase.auth.update({
+    const { error } = await supabase.auth.updateUser({
       password,
     });
     return { error };

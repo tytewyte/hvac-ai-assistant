@@ -6,10 +6,18 @@ const { createClient } = require('@supabase/supabase-js');
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const OpenAI = require('openai');
 
-// Initialize Supabase
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_ANON_KEY;
-const supabase = createClient(supabaseUrl, supabaseKey);
+// Initialize Supabase (optional - for future use)
+let supabase;
+try {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_ANON_KEY;
+  if (supabaseUrl && supabaseKey && supabaseUrl !== 'https://your-project.supabase.co') {
+    supabase = createClient(supabaseUrl, supabaseKey);
+    console.log('Supabase client initialized');
+  }
+} catch (error) {
+  console.warn('Supabase initialization skipped:', error.message);
+}
 
 // Initialize OpenAI
 const openai = new OpenAI({
@@ -18,6 +26,8 @@ const openai = new OpenAI({
 
 // Import routes
 const authRoutes = require('./routes/auth');
+const aiRoutes = require('./routes/ai');
+const stripeRoutes = require('./routes/stripe');
 
 // Initialize Express app
 const app = express();
@@ -36,6 +46,8 @@ app.set('trust proxy', 1);
 
 // API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/stripe', stripeRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

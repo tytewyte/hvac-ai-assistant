@@ -52,7 +52,7 @@ const SignupPage: React.FC = () => {
       setError(null);
       setIsLoading(true);
       
-      const { error } = await signUp(values.email, values.password, values.fullName);
+      const { error } = await signUp(values.email, values.password);
       
       if (error) {
         throw error;

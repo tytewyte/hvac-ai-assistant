@@ -201,3 +201,14 @@ BEGIN
     RETURN profile;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Function to increment usage count
+CREATE OR REPLACE FUNCTION public.increment_usage_count(user_id UUID, count INTEGER)
+RETURNS VOID AS $$
+BEGIN
+    UPDATE public.profiles 
+    SET usage_count = usage_count + count,
+        updated_at = NOW()
+    WHERE id = user_id;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
